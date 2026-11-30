@@ -17,6 +17,7 @@ Politica del equipo: la IA **orienta, da ejemplos parciales y revisa codigo**. N
 | Esqueleto de la arquitectura hexagonal en los tres repositorios | Genero carpetas, archivos base y su documentacion | Dev1 reviso la estructura, pidio separar frontend, backend y base de datos, y exigio Prisma |
 | Historia 1.2: infraestructura local (PostgreSQL, Qdrant, n8n) | Escribio los scripts de instalacion, arranque y verificacion, y la guia | Pendiente: Dev1 y el resto del equipo deben reproducir la guia en sus equipos |
 | Historia 1.4: 25 articulos tecnicos sinteticos | Redacto los articulos, el script SQL y la verificacion | Pendiente: Dev1 debe revisar el contenido tecnico antes de marcarlo como verificado en la rutina del equipo |
+| Cambio de Prisma a PostgreSQL directo (2026-11-30) | Reescribio el modelo como migraciones SQL versionadas, el ejecutor de migraciones, las semillas en SQL y las pruebas contra PostgreSQL real | Dev1 decidio eliminar Prisma; pendiente que Dev2 y Dev3 revisen el impacto en sus historias |
 | Historia 2.2: busqueda semantica con umbral configurable | Construyo el flujo de n8n, el proveedor de embeddings local de pruebas, la calibracion y las pruebas | Pendiente: recalibrar el umbral con el modelo de embeddings real y revisar el flujo |
 
 ## Decisiones tecnicas apoyadas por IA
@@ -27,6 +28,7 @@ Politica del equipo: la IA **orienta, da ejemplos parciales y revisa codigo**. N
 | 2026-11-27 | El backend no habla con Qdrant; toda la busqueda vectorial vive en flujos de n8n | Cliente de Qdrant dentro del backend | Propuesta de la IA, pendiente de confirmar por el equipo |
 | 2026-11-27 | Embeddings por una API compatible con OpenAI configurada por variables de entorno, con un proveedor local de pruebas para desarrollo | Proveedor fijo en el codigo | Propuesta de la IA, pendiente de confirmar por el equipo |
 | 2026-11-27 | Umbral de similitud configurable por `UMBRAL_SIMILITUD`; valor medido solo con el proveedor local de pruebas | Umbral fijo en el flujo | Propuesta de la IA, pendiente de recalibrar con el modelo real |
+| 2026-11-30 | Eliminar Prisma: PostgreSQL directo con el controlador `pg`, SQL parametrizado y migraciones SQL versionadas en el repositorio de base de datos | Mantener Prisma (decision del 2026-11-27, reemplazada por esta) | Dev1 |
 
 ## Registro diario
 - Dia 1 (27/11): plan en ClickUp sin Docker, esqueleto de arquitectura y repositorios en GitHub, y primeras historias de Dev1 (1.2, 1.3, 1.4 y 2.2) con pruebas ejecutadas en un entorno de prueba.
