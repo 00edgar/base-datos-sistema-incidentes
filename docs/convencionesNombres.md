@@ -6,7 +6,8 @@
   |---|---|---|
   | Caso de uso | `casoDeUso` | `casoDeUsoRegistrarIncidente.js` |
   | Puerto de salida | `puerto` | `puertoRepositorioIncidentes.js` |
-  | Repositorio Prisma | `repositorio...Prisma` | `repositorioIncidentesPrisma.js` |
+  | Repositorio PostgreSQL | `repositorio...PostgreSQL` | `repositorioIncidentesPostgreSQL.js` |
+  | Migracion SQL | `NNN_nombreEnCamelCase.sql` | `001_crearTiposEnumerados.sql` |
   | Cliente n8n | `clienteN8n` | `clienteN8nAsistenteRag.js` |
   | Controlador | `controlador` | `controladorIncidentes.js` |
   | Rutas | `rutas` | `rutasIncidentes.js` |
@@ -15,4 +16,4 @@
   | Servicio del frontend | `servicio` | `servicioIncidentes.js` |
   | Pagina del frontend | `pagina` | `paginaGestionIncidentes.js` |
 - Clases en PascalCase, funciones y variables en camelCase, constantes en MAYUSCULAS_CON_GUION_BAJO.
-- Excepciones por exigencia de herramientas: `package.json`, `schema.prisma`, `README.md`, `.env.example`.
+- Excepciones por exigencia de herramientas: `package.json`, `README.md`, `.env.example`.

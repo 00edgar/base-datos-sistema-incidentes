@@ -17,13 +17,20 @@ Cada articulo tiene `titulo`, `problema`, `sintomas`, `causa` y `solucion`, mas 
 Solo los articulos con estado `Activo` y `verificado = true` (17) pueden usarse como fuente del asistente y entrar al indice de Qdrant. Los otros 8 existen para probar la regla de exclusion (RF03 y RF04).
 
 ## Categoria de cada articulo
-El modelo `ArticuloConocimiento` de `prisma/schema.prisma` no tiene columna de categoria. Por eso el titulo empieza con la categoria entre corchetes, por ejemplo `[Hardware] Disco duro con ruidos y lectura lenta`. Si Dev2 agrega una relacion con `Categoria` en la historia 1.5.2, se debe reemplazar el prefijo por la clave foranea y ajustar `verificacion/verificarArticulosConocimiento.sql`.
+La tabla `ArticuloConocimiento` (migracion `002_crearTablas.sql`) no tiene columna de categoria. Por eso el titulo empieza con la categoria entre corchetes, por ejemplo `[Hardware] Disco duro con ruidos y lectura lenta`. Si Dev2 agrega una relacion con `Categoria` mediante una migracion nueva, se debe reemplazar el prefijo por la clave foranea y ajustar `verificacion/verificarArticulosConocimiento.sql`.
 
 ## Dependencia del nombre de tablas
-El script usa los nombres que genera Prisma hoy: tabla `"ArticuloConocimiento"`, enumerado `"EstadoArticulo"` con los valores `Activo` e `Inactivo`. Si Dev2 cambia `@@map` o los valores del enumerado, hay que actualizar el script.
+El script usa los nombres definidos en las migraciones: tabla `"ArticuloConocimiento"`, enumerado `"EstadoArticulo"` con los valores `Activo` e `Inactivo`. Si una migracion nueva cambia esos nombres o los valores del enumerado, hay que actualizar el script.
 
 ## Carga y verificacion
-Con la base creada y las migraciones aplicadas:
+Con la base creada y las migraciones aplicadas (`npm run migrar`):
+
+```bash
+npm run cargarDatos
+npm run verificarArticulos
+```
+
+`cargarDatos` ejecuta los tres archivos de `seeds/` en orden. Tambien se pueden ejecutar con `psql`:
 
 ```bash
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f seeds/datosArticulosConocimiento.sql
