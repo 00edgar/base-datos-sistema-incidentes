@@ -1,0 +1,20 @@
+{
+  "name": "base-datos-sistema-incidentes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Migraciones SQL, datos iniciales y verificaciones de PostgreSQL del sistema de analisis de incidentes",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "migrar": "node scripts/aplicarMigraciones.js",
+    "estadoMigraciones": "node scripts/estadoMigraciones.js",
+    "cargarDatos": "node scripts/cargarDatosIniciales.js",
+    "verificarArticulos": "node scripts/ejecutarArchivosSql.js verificacion/verificarArticulosConocimiento.sql",
+    "probar": "node --test --test-concurrency=1"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}
