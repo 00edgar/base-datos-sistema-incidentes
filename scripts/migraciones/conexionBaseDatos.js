@@ -28,5 +28,6 @@ export async function abrirConexion({ urlBaseDatos, esquema }) {
     await cliente.query(`CREATE SCHEMA IF NOT EXISTS "${esquemaFinal}"`);
   }
   await cliente.query(`SET search_path TO "${esquemaFinal}"`);
+  await cliente.query("SET TIME ZONE 'UTC'");
   return { cliente, esquema: esquemaFinal };
 }
