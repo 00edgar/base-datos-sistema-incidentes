@@ -52,10 +52,10 @@ ORDER BY conteoCategorias.cantidadIncidentes DESC, conteoCategorias.nombre;
 -- 3) Tasa de resolucion: resueltos/cerrados sobre el total.
 WITH conteoFiltrado AS (
   SELECT COUNT(*) AS totalIncidentes,
-         SUM(CASE
-               WHEN estado IN ('Resuelto', 'Cerrado') THEN 1
-               ELSE 0
-             END) AS cantidadResueltos
+         COALESCE(SUM(CASE
+                        WHEN incidente.estado IN ('Resuelto', 'Cerrado') THEN 1
+                        ELSE 0
+                      END), 0) AS cantidadResueltos
   FROM incidentes AS incidente
   WHERE (@fechaInicio IS NULL OR incidente.fechaCreacion >= @fechaInicio)
     AND (@fechaFin IS NULL OR incidente.fechaCreacion < DATE_ADD(@fechaFin, INTERVAL 1 DAY))
@@ -72,25 +72,25 @@ SELECT totalIncidentes,
 FROM conteoFiltrado;
 
 -- 4) Tendencia temporal diaria.
-SELECT DATE(fechaCreacion) AS fechaDia,
+SELECT DATE(incidente.fechaCreacion) AS fechaDia,
        COUNT(*) AS cantidadIncidentes
 FROM incidentes AS incidente
 WHERE (@fechaInicio IS NULL OR incidente.fechaCreacion >= @fechaInicio)
   AND (@fechaFin IS NULL OR incidente.fechaCreacion < DATE_ADD(@fechaFin, INTERVAL 1 DAY))
   AND (@categoriaId IS NULL OR incidente.idCategoria = @categoriaId)
   AND (@prioridad IS NULL OR incidente.prioridad = @prioridad)
-GROUP BY DATE(fechaCreacion)
+GROUP BY DATE(incidente.fechaCreacion)
 ORDER BY fechaDia;
 
 -- 4) Tendencia temporal semanal.
-SELECT YEARWEEK(fechaCreacion, 1) AS semanaAnio,
+SELECT YEARWEEK(incidente.fechaCreacion, 1) AS semanaAnio,
        COUNT(*) AS cantidadIncidentes
 FROM incidentes AS incidente
 WHERE (@fechaInicio IS NULL OR incidente.fechaCreacion >= @fechaInicio)
   AND (@fechaFin IS NULL OR incidente.fechaCreacion < DATE_ADD(@fechaFin, INTERVAL 1 DAY))
   AND (@categoriaId IS NULL OR incidente.idCategoria = @categoriaId)
   AND (@prioridad IS NULL OR incidente.prioridad = @prioridad)
-GROUP BY YEARWEEK(fechaCreacion, 1)
+GROUP BY YEARWEEK(incidente.fechaCreacion, 1)
 ORDER BY semanaAnio;
 
 -- 5) Tiempo promedio de resolucion en horas por categoria.
@@ -126,6 +126,7 @@ WITH conteoCategorias AS (
    AND (@categoriaId IS NULL OR incidente.idCategoria = @categoriaId)
    AND (@prioridad IS NULL OR incidente.prioridad = @prioridad)
   GROUP BY categoria.id, categoria.nombre
+  HAVING COUNT(incidente.id) > 0
 ),
 conteoFiltrado AS (
   SELECT COUNT(*) AS totalIncidentes
